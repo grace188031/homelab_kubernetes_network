@@ -1,0 +1,30 @@
+# secrets and credentials
+*.pem
+*.key
+.env
+kubeconfig*
+*.kubeconfig
+ipsec.secrets
+swanctl/
+*vpn-config*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# Ansible and Python
+*.retry
+__pycache__/
+.venv/
+
+# my private notes and working plans
+notes/
+.obsidian/
+PLAN.md
+STUDY.md
+LAPTOP_LAYOUT.md
+PHASE*
