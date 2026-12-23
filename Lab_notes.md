@@ -42,6 +42,8 @@ VMware Network Adapter VMnet1      VMware Virtual Ethernet Adapter for VMnet1 Up
 +-----------------------------------------------------------------------------------------+
 ```
 
+## Installing the apps
+
 1. Prepare the VMWare Workstation Pro.
 2. Setup WSL then restart.
 
@@ -235,7 +237,23 @@ on linux_amd64
 grace@AZ2856:~/kubernetes_network_lab$ ssh -T git@github.com
 Hi <git_username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+Github Protect the main branch
+- [x] Restrict deletions.
+- [x] Block force pushes.
+- [x] Require linear history.
+- [x] Require a pull request before merging, with 0 required approvals.
+- [x] I will leave "Require status checks" for now until I create step 9 where I will create a workflow for checks.
 
+In Settings, General, under Pull Requests:
+- [x] Allow squash merging only.
+- [x] Automatically delete head branches.
+
+In Settings, under Advanced Security - Protecetion rules
+
+- [x] Turn on secret scanning and push protection.
+- [x] Test the rule: try `git push` straight to `main` with a small change. It should be refused.
+
+![[Pasted image 20261222185258.png]]
 6. Setup docker.
 
 ```
