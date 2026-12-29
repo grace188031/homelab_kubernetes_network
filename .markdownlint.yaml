@@ -1,6 +1,11 @@
-default: true
+default: false
 
-MD013: false             
+MD013: false
+MD001: true   
+MD042: true  
+MD045: true  
+MD051: true  
+
 MD024:
   siblings_only: true   
 MD033:
