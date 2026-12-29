@@ -1,0 +1,17 @@
+default: false
+
+MD013: false
+MD001: true   
+MD042: true  
+MD045: true  
+MD051: true  
+
+MD024:
+  siblings_only: true   
+MD033:
+  allowed_elements:    
+    - br
+    - details
+    - summary
+    - img
+MD041: false             

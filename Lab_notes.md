@@ -253,8 +253,32 @@ In Settings, under Advanced Security - Protecetion rules
 - [x] Turn on secret scanning and push protection.
 - [x] Test the rule: try `git push` straight to `main` with a small change. It should be refused.
 
-![[Pasted image 20261222185258.png]]
-6. Setup docker.
+Testing the rules. The push must be rejected:
+"""
+grace@AZ2856:/mnt/c/Users/gzra_/Documents/Grace_study/kubernetes_network_lab$ git push origin main
+WARNING: gh: this git version cannot mark the expiring token as non-cacheable; upgrade to git 2.46 or newer, or avoid a credential caching helper, to prevent a stale token being reused
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 309 bytes | 20.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/grace188031/homelab_kubernetes_network/rules?ref=refs%2Fheads%2Fmain
+remote: 
+remote: - Changes must be made through a pull request.
+remote: 
+To https://github.com/grace188031/homelab_kubernetes_network.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/grace188031/homelab_kubernetes_network.git'
+grace@AZ2856:/mnt/c/Users/gzra_/Documents/Grace_study/kubernetes_network_lab$ 
+"""
+
+- I also addedd github workflows to check markdown lint format
+
+
+1. Setup docker.
 
 ```
 grace@AZ2856:~/kubernetes_network_lab$ curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"
