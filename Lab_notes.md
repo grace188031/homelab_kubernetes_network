@@ -276,7 +276,6 @@ grace@AZ2856:/mnt/c/Users/gzra_/Documents/Grace_study/kubernetes_network_lab$
 """
 
 - I also addedd github workflows to check markdown lint format
-- 
 
 
 1. Setup docker.
