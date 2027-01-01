@@ -1,12 +1,38 @@
 Phase 0 - setup the accounts and VMs
 
+**Contents**
 
-1. Like what I did previously when planning K8s cluster for dell servers, I will check the CPU cores, memory available, storage and GPU. I also check the NIC speed, but for this scneariom I will skip that since this is a Virtual simulation.
+
+- [Hardware check](#hardware-check): CPU, memory, storage, [NIC](#nic) and [GPU](#gpu)
+- [Installing the apps](#installing-the-apps)
+  - [VMware and WSL](#vmware-and-wsl)
+  - [Ubuntu update and base packages](#ubuntu-base-packages)
+  - [pipx and Ansible](#pipx-and-ansible)
+  - [kubectl](#kubectl)
+  - [Terraform](#terraform)
+  - [GitHub setup](#github-setup)
+    - [Protecting the main branch](#branch-protection)
+    - [Testing the rules (the push is rejected)](#testing-the-rules)
+    - [Markdown lint workflow](#markdown-workflow)
+  - [Docker and containerlab](#docker-and-containerlab)
+  - [Checking the tools](#checking-the-tools)
+- [2026-12-22: paused, checked the setup, and replanned](#replan-2026-12-22)
+- [Lessons learned](#lessons-learned)
+
+Details and the commands I ran follow below.
+
+<a id="hardware-check"></a>
+
+## Hardware check
+
+1. Like what I did previously when planning Bare metal K8s cluster, I will check the CPU cores, memory available, storage and GPU. I usually check the NIC speed of servers (e.g Dell/Supermicro) to make sure that there will be no bottleneck with the bandwith used, specifically for the storage connections, however since this is a VM simulation I will skip that part. I will focus on learning the basics and actual concepts. I also reinforced learning moded with AI - in which I have to do it myself first before giving me the answer, unless its already taking the time, then I will ask it to give me a hint but not answer the problem for me.
 
 
 - CPU Cores:  14 Cores and 20 Logical Processors - 13th Gen Intel(R) Core(TM) i9-13900H   
 - Memory: 64GB
 - Storage: C - Free: 1250 GB
+<a id="nic"></a>
+
 - NIC
 
 ```
@@ -18,7 +44,13 @@ Bluetooth Network Connection       Bluetooth Device (Personal Area Network)   Di
 VMware Network Adapter VMnet1      VMware Virtual Ethernet Adapter for VMnet1 Up           100 Mbps
 ```
 
+<a id="gpu"></a>
+
 - GPU
+
+
+<details>
+<summary>Show commands and output: Hardware check</summary>
 
 ```
 -----------------------------------------------------------------------------------------+
@@ -42,7 +74,16 @@ VMware Network Adapter VMnet1      VMware Virtual Ethernet Adapter for VMnet1 Up
 +-----------------------------------------------------------------------------------------+
 ```
 
+</details>
+
+
+<a id="installing-the-apps"></a>
+
 ## Installing the apps
+
+<a id="vmware-and-wsl"></a>
+
+### VMware and WSL
 
 1. Prepare the VMWare Workstation Pro.
 2. Setup WSL then restart.
@@ -53,6 +94,10 @@ Downloading: Ubuntu
 Installing: Ubuntu
 Distribution successfully installed. It can be launched via 'wsl.exe -d Ubuntu'
 ```
+
+<details>
+<summary>Show commands and output: VMware and WSL</summary>
+
 ```
 PS C:\Users\gzra_> wsl --update
 Checking for updates.
@@ -71,6 +116,13 @@ To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 
 ```
+
+</details>
+
+<a id="ubuntu-base-packages"></a>
+
+### Ubuntu update and base packages
+
 ```
 grace@AZ2856:~$ sudo apt update && sudo apt full-upgrade -y
 [sudo] password for grace:
@@ -79,6 +131,10 @@ Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
 Get:4 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312
 ```
+
+
+<details>
+<summary>Show commands and output: Ubuntu update and base packages</summary>
 
 ```
 grace@AZ2856:~$ sudo apt install -y git curl jq python3-pip python3-venv pipx openssh-client
@@ -96,6 +152,13 @@ The following packages were automatically installed and are no longer required:
 Use 'sudo apt autoremove' to remove them.
 ```
 
+</details>
+
+
+<a id="pipx-and-ansible"></a>
+
+### pipx and Ansible
+
 ```
 grace@AZ2856:/mnt/c/Users/gzra_$ pipx ensurepath
 Success! Added /home/grace/.local/bin to the PATH environment variable.
@@ -107,6 +170,10 @@ You will need to open a new terminal or re-login for the PATH changes to take ef
 Otherwise pipx is ready to go! ✨ 🌟 ✨
 ```
 
+
+
+<details>
+<summary>Show commands and output: pipx and Ansible</summary>
 
 ```
 grace@AZ2856:/mnt/c/Users/gzra_$ pipx install --include-deps ansible
@@ -127,6 +194,13 @@ grace@AZ2856:/mnt/c/Users/gzra_$ pipx install --include-deps ansible
 done! ✨ 🌟 ✨
 ```
 
+</details>
+
+
+
+<details>
+<summary>Show commands and output: pipx and Ansible</summary>
+
 ```
 grace@AZ2856:~$ ansible --version
 /home/grace/.local/share/pipx/venvs/ansible/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
@@ -143,7 +217,18 @@ ansible [core 2.21.7]
 grace@AZ2856:~$
 ```
 
+</details>
+
+
+<a id="kubectl"></a>
+
+### kubectl
+
 3. Installation of kubectl: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+
+
+<details>
+<summary>Show commands and output: kubectl</summary>
 
 ```
 grace@AZ2856:~$  curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
@@ -177,7 +262,18 @@ clientVersion:
 kustomizeVersion: v5.8.1
 ```
 
+</details>
+
+
+<a id="terraform"></a>
+
+### Terraform
+
 4. Install Terraform: https://developer.hashicorp.com/terraform/install
+
+
+<details>
+<summary>Show commands and output: Terraform</summary>
 
 ```
 grace@AZ2856:~$ wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
@@ -230,6 +326,13 @@ Terraform v1.17.3
 on linux_amd64
 ```
 
+</details>
+
+
+<a id="github-setup"></a>
+
+### GitHub setup
+
 5. Setting up Github - add the public key in the github settings.
 
 - Accessig githhub from my terminal. 
@@ -237,6 +340,10 @@ on linux_amd64
 grace@AZ2856:~/kubernetes_network_lab$ ssh -T git@github.com
 Hi <git_username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+<a id="branch-protection"></a>
+
+#### Protecting the main branch
+
 Github Protect the main branch
 - [x] Restrict deletions.
 - [x] Block force pushes.
@@ -253,8 +360,16 @@ In Settings, under Advanced Security - Protecetion rules
 - [x] Turn on secret scanning and push protection.
 - [x] Test the rule: try `git push` straight to `main` with a small change. It should be refused.
 
+<a id="testing-the-rules"></a>
+
+#### Testing the rules
+
 Testing the rules. The push must be rejected:
-"""
+
+<details>
+<summary>Show commands and output: Testing the rules</summary>
+
+```
 grace@AZ2856:/mnt/c/Users/gzra_/Documents/Grace_study/kubernetes_network_lab$ git push origin main
 WARNING: gh: this git version cannot mark the expiring token as non-cacheable; upgrade to git 2.46 or newer, or avoid a credential caching helper, to prevent a stale token being reused
 Enumerating objects: 5, done.
@@ -273,12 +388,27 @@ To https://github.com/grace188031/homelab_kubernetes_network.git
  ! [remote rejected] main -> main (push declined due to repository rule violations)
 error: failed to push some refs to 'https://github.com/grace188031/homelab_kubernetes_network.git'
 grace@AZ2856:/mnt/c/Users/gzra_/Documents/Grace_study/kubernetes_network_lab$ 
-"""
+```
+
+</details>
+
+
+<a id="markdown-workflow"></a>
+
+#### Markdown lint workflow
 
 - I also addedd github workflows to check markdown lint format
 
 
+<a id="docker-and-containerlab"></a>
+
+### Docker and containerlab
+
 1. Setup docker.
+
+
+<details>
+<summary>Show commands and output: Docker and containerlab</summary>
 
 ```
 grace@AZ2856:~/kubernetes_network_lab$ curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"
@@ -300,8 +430,19 @@ curl set to manually installed.
 Get:1 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
 ```
 
+</details>
+
+
+
+<a id="checking-the-tools"></a>
+
+### Checking the tools
 
 7. Checking the tools I've installed
+
+
+<details>
+<summary>Show commands and output: Checking the tools</summary>
 
 ```
 grace@AZ2856:~/kubernetes_network_lab$ git --version
@@ -343,24 +484,30 @@ grace@AZ2856:~/kubernetes_network_lab$ containerlab version
 
 ```
 
+</details>
+
+
+
+<a id="replan-2026-12-22"></a>
 
 ## 2026-12-22 - Paused, checked the setup, and replanned
-
-I stopped for about a week after 2026-12-15. When I came back I reviewed the whole plan and the state of the setup.
-
-What I found:
-
-- There are two copies of the repo. One is in the Linux home folder (`~/kubernetes_network_lab`), pushed to GitHub on 2026-12-16 with one commit. The other is in the Windows folder, with newer files and no commits yet. The Windows folder is the real one.
-- The GitHub repo `kubernetes_network_lab` is public.
-- The tools above are installed and working. Still to confirm: VMware version, whether Docker Desktop's WSL integration is off, and which Ubuntu distro holds my tools (`wsl -l -v` also lists a spare `Ubuntu`).
-- Not done yet: the VMware template VM, `study-vm`, the lab networks, and a separate AWS account for the lab.
 
 What changed in the plan:
 
 - One topic at a time, in nine blocks, with a test at the end of each. About 54 sessions of at most 3 hours.
 - kubeadm for the study cluster, k3s later in the lab.
-- A monitoring block: Python, bash, Prometheus, Grafana, Alertmanager, Zabbix.
+- A monitoring block for learning: Python, bash, Prometheus, Grafana, Alertmanager, Zabbix.
 - AWS learned by building, in a separate lab account.
 - An AI tutor gives hints in steps and injects faults I didn't write.
 
 Next: finish Block A (Phase 0), starting with the repo copies.
+
+--------------------------------------------------------------
+
+
+<a id="lessons-learned"></a>
+
+## Lessons learned
+
+Lessons Learned so far:
+
